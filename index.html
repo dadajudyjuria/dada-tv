@@ -569,7 +569,7 @@ http://dootvz.ddns.net:25461/live/skycos3/aa2233/14358.m3u8
                 li.className = `pv-ch-row ${isActive ? 'active' : ''}`;
                 const logoHtml = ch.logo ? `<img src="${ch.logo}" loading="lazy" onerror="this.style.display='none'">` : `<span style="font-size:13px;font-weight:700;color:#94a3b8;">TV</span>`;
                 li.innerHTML = `<span class="pv-ch-num">${ch.number}</span><div class="pv-ch-logo">${logoHtml}</div><span class="pv-ch-title">${ch.name}</span>`;
-                li.onclick = () => { playChannel(ch, false); if (window.innerWidth <= 768) window.scrollTo({ top: 0, behavior: 'smooth' }); };
+                li.onclick = () => { playChannel(ch, false); if (window.innerWidth <= 1024) window.scrollTo({ top: 0, behavior: 'smooth' }); };
                 frag.appendChild(li);
             }
             listEl.appendChild(frag); pvRenderedCount = end;
