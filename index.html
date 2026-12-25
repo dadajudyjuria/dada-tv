@@ -193,11 +193,21 @@
             .pv-ch-title { font-size: 13px; }
             .v-ctrl-left .live-badge { display: none; }
         }
-
-        /* มือถือแนวตั้งจอเล็ก (≤ 599px) ให้เป็นสัดส่วน 16:9 ปกติ */
+               /* มือถือแนวตั้งจอเล็ก (≤ 599px): จอ 16:9 และเรียงรายชื่อช่อง 1 คอลัมน์เต็มความกว้าง ไม่ตกขอบ */
         @media (max-width: 599px) {
             .video-container { height: 0; min-height: 0; padding-bottom: 56.25%; }
+            .pv-channel-list {
+                display: flex;
+                flex-direction: column;
+                padding: 8px 12px;
+                gap: 8px;
+            }
+            .pv-ch-row { width: 100%; padding: 9px 12px; }
+            .pv-ch-title { font-size: 14px; }
+            .under-video-actions { width: 100%; justify-content: space-between; }
+            .btn-under-action { flex: 1; justify-content: center; padding: 7px 6px; font-size: 11px; }
         }
+
     </style>
 </head>
 <body>
