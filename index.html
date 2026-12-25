@@ -63,14 +63,16 @@
         }
         video, #webFrame { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; border: none; }
         video { object-fit: contain; cursor: pointer; }
-        /* ย่อสัดส่วนหน้าเว็บภายใน iframe ให้พอดีกรอบวิดีโอ 100% ไม่ล้นจอ */
+       
+/* ย่อสัดส่วนหน้าเว็บภายใน iframe ลง 50% เพื่อให้เห็นตัวเล่นครบทั้งกรอบ */
 #webFrame {
     display: none;
-    width: 133.33% !important;
-    height: 133.33% !important;
-    transform: scale(0.75);
+    width: 200% !important;
+    height: 200% !important;
+    transform: scale(0.5);
     transform-origin: top left;
 }
+
 
 /* เมื่อกดขยายเต็มจอ ให้ขยาย iframe กลับมาเต็ม 100% ปกติ */
 .video-container:fullscreen #webFrame,
