@@ -63,7 +63,24 @@
         }
         video, #webFrame { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; border: none; }
         video { object-fit: contain; cursor: pointer; }
-        #webFrame { display: none; }
+        /* ย่อสัดส่วนหน้าเว็บภายใน iframe ให้พอดีกรอบวิดีโอ 100% ไม่ล้นจอ */
+#webFrame {
+    display: none;
+    width: 133.33% !important;
+    height: 133.33% !important;
+    transform: scale(0.75);
+    transform-origin: top left;
+}
+
+/* เมื่อกดขยายเต็มจอ ให้ขยาย iframe กลับมาเต็ม 100% ปกติ */
+.video-container:fullscreen #webFrame,
+.video-container:-webkit-full-screen #webFrame,
+body.fs-fallback #webFrame {
+    width: 100% !important;
+    height: 100% !important;
+    transform: none !important;
+}
+
 
         .video-container:fullscreen, .video-container:-webkit-full-screen { width: 100vw !important; height: 100vh !important; max-height: 100vh !important; border-radius: 0 !important; background: #000 !important; }
         body.fs-fallback .pv-header, body.fs-fallback .epg-box, body.fs-fallback .pv-cat-bar, body.fs-fallback .pv-list-section { display: none !important; }
