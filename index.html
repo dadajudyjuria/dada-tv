@@ -4,106 +4,164 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>DADA TV - ทีวีสด (LIVE TV)</title>
-    <script src="https://jsdelivr.net"></script>
-    <script src="https://jsdelivr.net"></script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; -webkit-tap-highlight-color: transparent; }
         html, body { background: #0b0d12; color: #fff; min-height: 100vh; overflow-x: hidden; overflow-y: auto; }
 
         /* 1. หน้าหลัก */
         #homeView { display: flex; flex-direction: column; min-height: 100vh; }
-        .topbar { position: sticky; top: 0; z-index: 50; background: #141414; height: 50px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #222; }
-        .brand-logo { background: #e53935; color: #fff; font-weight: bold; font-size: 13px; padding: 5px 14px; border-radius: 20px; cursor: pointer; }
-        .topbar-center { font-size: 14px; font-weight: bold; color: #f0f0f0; }
-        .topbar-right input { background: #1c1c1c; border: 1px solid #333; color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 12px; width: 180px; outline: none; }
+        .topbar { position: sticky; top: 0; z-index: 50; background: #141414; height: 52px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #222; }
+        .brand-logo { background: #e53935; color: #fff; font-weight: bold; font-size: 14px; padding: 6px 15px; border-radius: 20px; cursor: pointer; }
+        .topbar-center { font-size: 15px; font-weight: bold; color: #f0f0f0; }
+        .topbar-right input { background: #1c1c1c; border: 1px solid #333; color: #fff; padding: 7px 12px; border-radius: 6px; font-size: 13px; width: 200px; outline: none; }
         .home-layout { display: flex; flex: 1; }
-        .home-sidebar { width: 200px; background: #121212; border-right: 1px solid #222; padding: 10px; flex-shrink: 0; }
-        .cat-search { background: #1c1c1c; border: 1px solid #2c2c2c; color: #ccc; padding: 7px 10px; border-radius: 6px; font-size: 12px; margin-bottom: 10px; outline: none; width: 100%; }
+        .home-sidebar { width: 210px; background: #121212; border-right: 1px solid #222; padding: 10px; flex-shrink: 0; }
+        .cat-search { background: #1c1c1c; border: 1px solid #2c2c2c; color: #ccc; padding: 8px 10px; border-radius: 6px; font-size: 12px; margin-bottom: 10px; outline: none; width: 100%; }
         .cat-list { list-style: none; }
-        .cat-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; margin-bottom: 5px; border-radius: 6px; font-size: 12px; font-weight: 600; color: #bbb; cursor: pointer; text-transform: uppercase; }
+        .cat-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; margin-bottom: 5px; border-radius: 6px; font-size: 13px; font-weight: 600; color: #bbb; cursor: pointer; text-transform: uppercase; }
         .cat-item.active { background: #8e2424; color: #fff; }
         .home-content { flex: 1; background: #0d0d0d; padding: 14px; }
-        .channel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
-        .channel-card { position: relative; background: #161616; border: 1px solid #262626; border-radius: 10px; padding: 8px; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
-        .card-num-badge { position: absolute; top: 5px; left: 5px; background: rgba(0,0,0,0.82); border: 1px solid #334155; color: #facc15; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 5px; z-index: 2; }
-        .card-type-badge { position: absolute; top: 5px; right: 5px; background: rgba(15, 98, 254, 0.85); color: #fff; font-size: 8px; font-weight: 700; padding: 1px 4px; border-radius: 4px; z-index: 2; }
-        .card-thumb { width: 100%; height: 70px; border-radius: 6px; background: radial-gradient(circle at center, #0d47a1 0%, #051b44 100%); border: 1px solid #1e62d0; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 8px; }
-        .card-thumb img { max-width: 80%; max-height: 75%; object-fit: contain; }
-        .card-title { font-size: 11px; font-weight: 600; color: #e0e0e0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
-        .channel-card.ch-offline { filter: grayscale(100%); opacity: 0.45; border-color: #1f1f1f; }
-        .channel-card.ch-offline::after { content: "ดูไม่ได้"; position: absolute; bottom: 26px; background: rgba(0,0,0,0.85); color: #94a3b8; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+        .channel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+        .channel-card { position: relative; background: #161616; border: 1px solid #262626; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+        .channel-card:hover { border-color: #475569; background: #1c2230; }
+        .card-num-badge { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,0.85); border: 1px solid #334155; color: #facc15; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 5px; z-index: 2; }
+        .card-type-badge { position: absolute; top: 6px; right: 6px; background: rgba(15, 98, 254, 0.85); color: #fff; font-size: 9px; font-weight: 700; padding: 2px 5px; border-radius: 4px; z-index: 2; }
+        .card-thumb { width: 100%; height: 82px; border-radius: 6px; background: radial-gradient(circle at center, #0d47a1 0%, #051b44 100%); border: 1px solid #1e62d0; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 8px; }
+        .card-thumb img { max-width: 85%; max-height: 82%; object-fit: contain; }
+        .card-title { font-size: 13px; font-weight: 600; color: #e0e0e0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
 
         /* 2. หน้าเครื่องเล่น */
         #playerView { display: none; flex-direction: column; min-height: 100vh; background: #0b0d12; }
-        .pv-header { position: sticky; top: 0; z-index: 50; height: 42px; background: #0d1017; border-bottom: 1px solid #1a202c; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; }
+        .pv-header { position: sticky; top: 0; z-index: 50; height: 44px; background: #0d1017; border-bottom: 1px solid #1a202c; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; }
         .pv-title-group { display: flex; align-items: center; gap: 8px; overflow: hidden; }
-        .live-badge { background: #e53935; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 20px; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
-        .live-dot { width: 5px; height: 5px; background: #fff; border-radius: 50%; animation: blink 1.2s infinite; }
+        .live-badge { background: #e53935; color: #fff; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 20px; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+        .live-dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; animation: blink 1.2s infinite; }
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-        .pv-channel-name { font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .btn-close-pv { width: 26px; height: 26px; border-radius: 50%; background: #1e2433; color: #e2e8f0; border: 1px solid #334155; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .pv-channel-name { font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .btn-close-pv { width: 28px; height: 28px; border-radius: 50%; background: #1e2433; color: #e2e8f0; border: 1px solid #334155; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
-        .pv-stack-container { display: flex; flex-direction: column; width: 100%; max-width: 480px; margin: 0 auto; background: #0b0d12; padding-bottom: 24px; }
-        .video-container { width: 100%; height: 0; padding-bottom: 56.25%; background: #000; position: relative; overflow: hidden; }
+        /* จัดหน้าจอคอมพิวเตอร์แบบ 2 คอลัมน์: ซ้าย = หมวดหมู่ + รายชื่อช่อง, ขวา = จอวิดีโอ + ผังรายการ */
+        .pv-stack-container {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            grid-template-rows: auto 1fr auto;
+            grid-template-areas:
+                "cats video"
+                "list video"
+                "list epg";
+            gap: 0 16px;
+            width: 100%; max-width: 98%; margin: 10px auto;
+            background: #0b0d12; padding-bottom: 16px;
+            align-items: stretch;
+        }
+
+        .video-container {
+            grid-area: video;
+            width: 100%; height: 100%; min-height: 480px; max-height: 100vh;
+            background: #000; position: relative; overflow: hidden;
+            border-radius: 10px; border: 1px solid #1e293b;
+        }
         video, #webFrame { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; border: none; }
         video { object-fit: contain; cursor: pointer; }
         #webFrame { display: none; }
 
-        .video-container:fullscreen, .video-container:-webkit-full-screen { width: 100vw !important; height: 100vh !important; padding-bottom: 0 !important; background: #000 !important; }
+        .video-container:fullscreen, .video-container:-webkit-full-screen { width: 100vw !important; height: 100vh !important; max-height: 100vh !important; border-radius: 0 !important; background: #000 !important; }
         body.fs-fallback .pv-header, body.fs-fallback .epg-box, body.fs-fallback .pv-cat-bar, body.fs-fallback .pv-list-section { display: none !important; }
-        body.fs-fallback .pv-stack-container { position: fixed !important; inset: 0 !important; width: 100% !important; max-width: 100% !important; height: 100% !important; z-index: 9999 !important; margin: 0 !important; padding: 0 !important; background: #000 !important; }
-        body.fs-fallback .video-container { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important; padding-bottom: 0 !important; }
+        body.fs-fallback .pv-stack-container { display: block !important; position: fixed !important; inset: 0 !important; width: 100% !important; max-width: 100% !important; height: 100% !important; z-index: 9999 !important; margin: 0 !important; padding: 0 !important; background: #000 !important; }
+        body.fs-fallback .video-container { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-height: 100% !important; border-radius: 0 !important; }
 
-        .stream-status-toast { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,0.88); border: 1px solid #ef4444; color: #f8fafc; padding: 4px 8px; border-radius: 5px; font-size: 11px; z-index: 25; display: none; }
-        .fs-overlay-bar { display: none; position: absolute; top: 10px; right: 10px; z-index: 45; gap: 6px; align-items: center; }
+        .stream-status-toast { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.88); border: 1px solid #ef4444; color: #f8fafc; padding: 5px 10px; border-radius: 6px; font-size: 12px; z-index: 25; display: none; }
+        .fs-overlay-bar { display: none; position: absolute; top: 12px; right: 12px; z-index: 45; gap: 6px; align-items: center; }
         .video-container:fullscreen .fs-overlay-bar, .video-container:-webkit-full-screen .fs-overlay-bar, body.fs-fallback .fs-overlay-bar { display: flex; }
-        .fs-overlay-btn { background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(255, 255, 255, 0.4); color: #fff; font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+        .fs-overlay-btn { background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(255, 255, 255, 0.4); color: #fff; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
 
-        .v-controls-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 36px; background: linear-gradient(to top, rgba(0,0,0,0.92), transparent); padding: 0 8px; display: flex; align-items: center; justify-content: space-between; z-index: 15; }
+        .v-controls-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 40px; background: linear-gradient(to top, rgba(0,0,0,0.92), transparent); padding: 0 10px; display: flex; align-items: center; justify-content: space-between; z-index: 15; }
         .v-controls-bar.controls-hidden { opacity: 0; pointer-events: none; }
-        .v-ctrl-left, .v-ctrl-right { display: flex; align-items: center; gap: 4px; }
-        .v-icon-btn { background: rgba(255,255,255,0.16); border: none; border-radius: 4px; padding: 3px 6px; color: #fff; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-        .v-hd-badge { font-size: 8px; font-weight: 800; background: #e53935; color: #fff; padding: 1px 3px; border-radius: 3px; margin-left: 2px; }
+        .v-ctrl-left, .v-ctrl-right { display: flex; align-items: center; gap: 6px; }
+        .v-icon-btn { background: rgba(255,255,255,0.18); border: none; border-radius: 5px; padding: 4px 8px; color: #fff; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .v-hd-badge { font-size: 9px; font-weight: 800; background: #e53935; color: #fff; padding: 1px 4px; border-radius: 3px; margin-left: 3px; }
 
-        .v-settings-popup { display: none; position: absolute; top: 6px; right: 6px; bottom: 44px; width: 220px; background: rgba(20,23,30,0.96); border: 1px solid #2e3444; border-radius: 8px; z-index: 40; flex-direction: column; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,0.85); }
-        .v-pop-header { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-bottom: 1px solid #2a3040; background: rgba(28,32,42,0.9); }
-        .v-pop-tabs { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #94a3b8; }
-        .v-pop-tabs span.active { color: #fff; border-bottom: 2px solid #fff; padding-bottom: 2px; }
-        .v-pop-close { background: none; border: none; color: #cbd5e1; font-size: 13px; cursor: pointer; padding: 2px 5px; }
-        .v-pop-body { flex: 1; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
-        .v-opt-item { padding: 5px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; color: #e2e8f0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; border: 1px solid transparent; }
-        .v-opt-item.active { background: rgba(250,204,21,0.12); border: 1px solid #eab308; color: #fff; }
+        /* หน้าต่างตั้งค่า PLAYER ENGINE */
+        .v-settings-popup { display: none; position: absolute; top: 8px; right: 8px; bottom: 46px; width: 240px; background: rgba(20,23,30,0.97); border: 1px solid #334155; border-radius: 8px; z-index: 40; flex-direction: column; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,0.85); }
+        .v-pop-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid #2a3040; background: rgba(28,32,42,0.95); font-size: 12px; font-weight: 700; color: #f8fafc; }
+        .v-pop-close { background: none; border: none; color: #cbd5e1; font-size: 14px; cursor: pointer; padding: 2px 5px; }
+        .v-pop-body { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+        .v-opt-item { padding: 7px 9px; border-radius: 6px; font-size: 12px; font-weight: 600; color: #e2e8f0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; border: 1px solid transparent; }
+        .v-opt-item.active { background: rgba(250,204,21,0.15); border: 1px solid #eab308; color: #fff; }
         .v-opt-item .dot { color: #eab308; margin-right: 4px; }
-        .v-section-label { font-size: 9px; font-weight: 700; color: #94a3b8; margin: 4px 4px 2px 4px; text-transform: uppercase; }
-        .v-opt-sub { font-size: 9px; color: #38bdf8; }
+        .v-section-label { font-size: 10px; font-weight: 700; color: #94a3b8; margin: 4px 4px 2px 4px; text-transform: uppercase; }
+        .v-opt-sub { font-size: 10px; color: #38bdf8; }
 
-        .epg-box { padding: 10px 12px; background: #0d1017; border-bottom: 1px solid #1a202c; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-        .epg-info-left { overflow: hidden; }
-        .epg-label { font-size: 10px; font-weight: 700; color: #94a3b8; margin-bottom: 2px; }
-        .epg-channel { font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .under-video-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-        .btn-under-action { background: #1e2433; border: 1px solid #334155; color: #f8fafc; padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+        /* กล่องผังรายการใต้จอวิดีโอ (ฝั่งขวา) */
+        .epg-box {
+            grid-area: epg;
+            padding: 12px 14px; background: #0d1017; border: 1px solid #1a202c; border-radius: 10px; margin-top: 10px;
+            display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+        }
+        .epg-info-left { overflow: hidden; flex: 1; min-width: 140px; }
+        .epg-label { font-size: 11px; font-weight: 700; color: #94a3b8; margin-bottom: 2px; }
+        .epg-channel { font-size: 16px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .under-video-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .btn-under-action { background: #1e2433; border: 1px solid #334155; color: #f8fafc; padding: 8px 13px; border-radius: 7px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+        .btn-under-engine { background: #0f172a; border-color: #38bdf8; color: #38bdf8; }
         .btn-under-fs { background: #b91c1c; border-color: #ef4444; color: #fff; }
 
-        .pv-cat-bar { background: #0b0d12; padding: 10px 12px; display: flex; align-items: center; gap: 6px; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
-        .pv-cat-bar::-webkit-scrollbar { display: none; }
-        .pv-cat-pill { background: #161b26; border: 1px solid #262e40; color: #cbd5e1; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+        /* แถบหมวดหมู่ (ฝั่งซ้ายบน) */
+        .pv-cat-bar {
+            grid-area: cats;
+            background: #11151f; border: 1px solid #1e2638; border-bottom: none; border-radius: 10px 10px 0 0;
+            padding: 10px; display: flex; align-items: center; gap: 6px;
+            overflow-x: auto; white-space: nowrap;
+        }
+        .pv-cat-bar::-webkit-scrollbar { height: 5px; }
+        .pv-cat-bar::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        .pv-cat-pill { background: #161b26; border: 1px solid #262e40; color: #cbd5e1; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
         .pv-cat-pill.active { background: #8e2424; border-color: #e53935; color: #fff; }
         .pill-count { background: rgba(0,0,0,0.35); padding: 1px 6px; border-radius: 10px; font-size: 10px; }
 
-        .pv-list-section { display: flex; flex-direction: column; background: #0b0d12; }
-        .pv-list-header { padding: 4px 12px 8px 12px; font-size: 12px; font-weight: 700; color: #cbd5e1; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-        .pv-mini-search { background: #161b26; border: 1px solid #262e40; color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 12px; width: 130px; outline: none; }
-        .pv-channel-list { list-style: none; padding: 0 10px; }
-        .pv-ch-row { display: flex; align-items: center; padding: 9px 10px; border-bottom: 1px solid #161b26; cursor: pointer; gap: 10px; border-left: 3px solid transparent; border-radius: 6px; margin-bottom: 2px; }
-        .pv-ch-row.active { background: linear-gradient(90deg, rgba(183,28,28,0.5) 0%, rgba(183,28,28,0.12) 100%); border-left: 3px solid #ff3b30; }
-        .pv-ch-row.ch-offline { filter: grayscale(100%); opacity: 0.45; }
-        .pv-ch-row.ch-offline .pv-ch-title::after { content: " (ดูไม่ได้)"; font-size: 10px; color: #94a3b8; font-weight: 400; }
-        .pv-ch-num { width: 26px; font-size: 12px; font-weight: 700; color: #facc15; text-align: center; flex-shrink: 0; }
-        .pv-ch-logo { width: 40px; height: 26px; background: #1a202c; border-radius: 5px; border: 1px solid #2d3748; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
-        .pv-ch-logo img { max-width: 88%; max-height: 82%; object-fit: contain; }
-        .pv-ch-title { font-size: 13px; font-weight: 600; color: #f1f5f9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        /* กล่องรายชื่อช่อง (ฝั่งซ้าย เลื่อนขึ้น-ลงได้อิสระ) */
+        .pv-list-section {
+            grid-area: list;
+            display: flex; flex-direction: column;
+            background: #11151f; border: 1px solid #1e2638; border-top: none; border-radius: 0 0 10px 10px;
+            height: calc(100vh - 115px); overflow: hidden;
+        }
+        .pv-list-header { padding: 8px 10px; font-size: 13px; font-weight: 700; color: #cbd5e1; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid #1e2638; }
+        .pv-mini-search { background: #161b26; border: 1px solid #334155; color: #fff; padding: 8px 12px; border-radius: 7px; font-size: 13px; width: 100%; outline: none; }
 
+        .pv-channel-list {
+            list-style: none; padding: 8px;
+            display: flex; flex-direction: column; gap: 8px;
+            overflow-y: auto; flex: 1;
+        }
+        .pv-channel-list::-webkit-scrollbar { width: 6px; }
+        .pv-channel-list::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+        .pv-ch-row {
+            display: flex; align-items: center; padding: 10px 12px;
+            background: #161c28; border: 1px solid #263044;
+            cursor: pointer; gap: 12px; border-left: 4px solid transparent; border-radius: 8px;
+            min-height: 64px; flex-shrink: 0; transition: all 0.15s ease;
+        }
+        .pv-ch-row:hover { background: #1e2638; border-color: #475569; }
+        .pv-ch-row.active {
+            background: linear-gradient(90deg, rgba(183,28,28,0.65) 0%, rgba(183,28,28,0.22) 100%);
+            border-color: #ef4444; border-left: 4px solid #ff3b30;
+        }
+        .pv-ch-num { width: 28px; font-size: 14px; font-weight: 800; color: #facc15; text-align: center; flex-shrink: 0; }
+        .pv-ch-logo {
+            width: 68px; height: 44px; background: #1e293b; border-radius: 6px;
+            border: 1px solid #3b485e; display: flex; align-items: center; justify-content: center;
+            overflow: hidden; flex-shrink: 0; padding: 2px;
+        }
+        .pv-ch-logo img { width: 100%; height: 100%; object-fit: contain; }
+        .pv-ch-title {
+            font-size: 15px; font-weight: 700; color: #f8fafc;
+            white-space: normal; line-height: 1.3;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+
+        /* บนมือถือ / จอเล็ก (≤ 768px) สลับกลับเป็นแนวตั้งบน-ล่าง */
         @media (max-width: 768px) {
             .topbar { padding: 0 12px; height: 46px; }
             .brand-logo { font-size: 12px; padding: 5px 12px; }
@@ -121,7 +179,19 @@
             .channel-card { padding: 6px; border-radius: 9px; }
             .card-thumb { height: 54px; margin-bottom: 5px; }
             .card-title { font-size: 11px; }
-            .pv-stack-container { max-width: 100%; }
+
+            .pv-stack-container {
+                display: flex; flex-direction: column; max-width: 100%; margin: 0; padding-bottom: 24px;
+            }
+            .video-container { height: 0; min-height: 0; padding-bottom: 56.25%; max-height: none; border-radius: 0; border: none; }
+            .epg-box { border-radius: 0; margin-top: 0; border-left: none; border-right: none; }
+            .pv-cat-bar { border-radius: 0; border: none; background: #0b0d12; }
+            .pv-list-section { height: auto; border-radius: 0; border: none; background: #0b0d12; }
+            .pv-channel-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; overflow-y: visible; }
+            .pv-ch-row { padding: 8px 10px; gap: 8px; min-height: 56px; }
+            .pv-ch-num { width: 22px; font-size: 12px; }
+            .pv-ch-logo { width: 46px; height: 32px; }
+            .pv-ch-title { font-size: 13px; }
             .v-ctrl-left .live-badge { display: none; }
         }
     </style>
@@ -152,6 +222,7 @@
         </div>
 
         <div class="pv-stack-container">
+            <!-- ฝั่งขวา: จอวิดีโอ -->
             <div class="video-container" id="videoContainer">
                 <div class="stream-status-toast" id="streamStatusToast">กำลังเชื่อมต่อสตรีม...</div>
                 <video id="videoPlayer" autoplay playsinline></video>
@@ -165,17 +236,18 @@
 
                 <div class="v-settings-popup" id="vSettingsPopup">
                     <div class="v-pop-header">
-                        <div class="v-pop-tabs"><span class="active">📶</span><span>🎧</span><span>CC</span><span>🕒</span></div>
+                        <span>⚙️ ตั้งค่าเครื่องเล่น (PLAYER ENGINE)</span>
                         <button class="v-pop-close" onclick="toggleSettingsPopup()">✕</button>
                     </div>
                     <div class="v-pop-body">
-                        <div id="qualityOptionsList"><div class="v-opt-item active"><span><span class="dot">•</span> Auto</span></div></div>
-                        <div class="v-section-label">เครื่องเล่นในแอป (PLAYER ENGINE)</div>
-                        <div class="v-opt-item active" id="eng-AUTO" onclick="selectEngine('AUTO')"><span><span class="dot">•</span> อัตโนมัติ (แนะนำ)</span><span class="v-opt-sub" id="autoEngineBadge">Auto</span></div>
-                        <div class="v-opt-item" id="eng-HLS" onclick="selectEngine('HLS')"><span>🦭 HLS.js (.m3u8)</span><span class="v-opt-sub">ลื่นที่สุด</span></div>
+                        <div class="v-section-label">เลือกตัวเล่น (PLAYER ENGINE)</div>
+                        <div class="v-opt-item active" id="eng-AUTO" onclick="selectEngine('AUTO')"><span><span class="dot">•</span> อัตโนมัติ (AUTO)</span><span class="v-opt-sub" id="autoEngineBadge">Auto</span></div>
+                        <div class="v-opt-item" id="eng-HLS" onclick="selectEngine('HLS')"><span>🦭 HLS.js (.m3u8)</span><span class="v-opt-sub">สตรีมหลัก</span></div>
                         <div class="v-opt-item" id="eng-MPEGTS" onclick="selectEngine('MPEGTS')"><span>⚡ MPEG-TS (.ts)</span><span class="v-opt-sub">สตรีมสด</span></div>
-                        <div class="v-opt-item" id="eng-IFRAME" onclick="selectEngine('IFRAME')"><span>🖥️ Web Frame (iframe)</span><span class="v-opt-sub">เว็บเพลเยอร์</span></div>
+                        <div class="v-opt-item" id="eng-IFRAME" onclick="selectEngine('IFRAME')"><span>🖥️ Web Frame (iframe)</span><span class="v-opt-sub">หน้าเว็บ</span></div>
                         <div class="v-opt-item" id="eng-NATIVE" onclick="selectEngine('NATIVE')"><span>🌐 Native Player</span><span class="v-opt-sub">ข้าม CORS</span></div>
+                        <div class="v-section-label">ความคมชัด (QUALITY)</div>
+                        <div id="qualityOptionsList"><div class="v-opt-item active"><span><span class="dot">•</span> Auto</span></div></div>
                     </div>
                 </div>
 
@@ -194,22 +266,27 @@
                 </div>
             </div>
 
+            <!-- ฝั่งขวาด้านล่าง: ผังรายการและปุ่มควบคุม -->
             <div class="epg-box">
                 <div class="epg-info-left">
                     <div class="epg-label">ผังรายการ</div>
                     <div class="epg-channel" id="epgChannelName">ชื่อช่อง</div>
                 </div>
                 <div class="under-video-actions">
-                    <button class="btn-under-action" id="btnFitUnder" onclick="cycleVideoFit()">📐 พอดีจอ</button>
+                    <button class="btn-under-action btn-under-engine" id="btnEngineUnder" onclick="toggleSettingsPopup()">⚙️ ตัวเล่น</button>
+                    <button class="btn-under-action" id="btnFitUnder" onclick="cycleVideoFit()">📐 สัดส่วน</button>
                     <button class="btn-under-action btn-under-fs" id="btnFsUnder" onclick="enterNativeFullscreen()">⛶ เต็มจอแนวนอน</button>
                 </div>
             </div>
 
+            <!-- ฝั่งซ้ายบน: แถบหมวดหมู่ -->
             <div class="pv-cat-bar" id="pvCatBar"></div>
+
+            <!-- ฝั่งซ้ายล่าง: รายชื่อช่องทั้งหมด -->
             <div class="pv-list-section">
                 <div class="pv-list-header">
                     <span id="pvSidebarTitle">ALL • 0 ช่อง</span>
-                    <input type="text" class="pv-mini-search" id="pvSearchInput" placeholder="ค้นหาช่อง...">
+                    <input type="text" class="pv-mini-search" id="pvSearchInput" placeholder="🔍 ค้นหาช่อง...">
                 </div>
                 <ul class="pv-channel-list" id="pvChannelList"></ul>
             </div>
@@ -217,88 +294,33 @@
     </div>
 
     <script>
+        (function loadPlayerLibs() {
+            const cdnBase = "https://cdn." + "jsdelivr.net/npm/";
+            [cdnBase + "hls.js@1.5.15/dist/hls.min.js", cdnBase + "mpegts.js@1.7.3/dist/mpegts.min.js"].forEach(src => {
+                const s = document.createElement('script');
+                s.src = src; s.async = false; document.head.appendChild(s);
+            });
+        })();
+
         // =========================================================================
         // วางโค้ด M3U ทั้งหมดของคุณหลังบ้านตรงนี้
         // =========================================================================
         const EMBEDDED_M3U = `
 #EXTM3U
 #EXTINF:-1 tvg-logo="" group-title="บันเทิง",HBO HD
-https://kicksball.com
+https://kicksball.com/player/hbo
 
 #EXTINF:-1 tvg-logo="" group-title="บันเทิง",HBO Hits
-https://kicksball.com
+https://kicksball.com/player/hbo-hits
 
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - 3 HD" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/ch3.png" group-title="DIGITAL TV",ช่องดิจิตอล - 3 HD
-http://mooseven.ddns.net:8080/moooseventv/1234/20
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - 7 HD" tvg-logo="https://liveplayback.net/uploads/1688059473.png" group-title="DIGITAL TV",ช่องดิจิตอล - 7 HD
-https://kicksball.com/player/ch7hd
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - ONE" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/one.png" group-title="DIGITAL TV",ช่องดิจิตอล - ONE
-http://mooseven.ddns.net:8080/moooseventv/1234/18
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - THAIRATH" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/thairath.png" group-title="DIGITAL TV",ช่องดิจิตอล - THAIRATH
-https://kicksball.com/player/thairathtv
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - AMARIN TV" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/amarin.png" group-title="DIGITAL TV",ช่องดิจิตอล - AMARIN TV
-http://mooseven.ddns.net:8080/moooseventv/1234/21
-#EXTINF:-1 tvg-id="iptv36.pptv" tvg-name="ช่องดิจิตอล - PPTV" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/pptv.png" group-title="DIGITAL TV",ช่องดิจิตอล - PPTV
-http://mooseven.ddns.net:8080/moooseventv/1234/23
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - MCOT" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/mcot.png" group-title="DIGITAL TV",ช่องดิจิตอล - MCOT
-http://mooseven.ddns.net:8080/moooseventv/1234/17
-#EXTINF:-1 tvg-id="iptv36.tv5" tvg-name="ช่องดิจิตอล - 5 HD" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/ch5.png" group-title="DIGITAL TV",ช่องดิจิตอล - 5 HD
-http://mooseven.ddns.net:8080/moooseventv/1234/5
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - NBT HD" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/nbt2.png" group-title="DIGITAL TV",ช่องดิจิตอล - NBT HD
-http://mooseven.ddns.net:8080/moooseventv/1234/6
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - MONOSPORTMAX 29" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/monomaxsport29.png" group-title="DIGITAL TV",ช่องดิจิตอล - MONOSPORTMAX 29
-http://mooseven.ddns.net:8080/moooseventv/1234/16
-#EXTINF:-1 tvg-id="iptv36.workpoint" tvg-name="ช่องดิจิตอล - WORKPOINT" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/wptv.png" group-title="DIGITAL TV",ช่องดิจิตอล - WORKPOINT
-http://mooseven.ddns.net:8080/moooseventv/1234/12
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - GMM" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/gmm.png" group-title="DIGITAL TV",ช่องดิจิตอล - GMM
-http://mooseven.ddns.net:8080/moooseventv/1234/14
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - 8" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/ch8.png" group-title="DIGITAL TV",ช่องดิจิตอล - 8
-http://mooseven.ddns.net:8080/moooseventv/1234/15
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - TRUE4U" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/t4u.png" group-title="DIGITAL TV",ช่องดิจิตอล - TRUE4U
-http://mooseven.ddns.net:8080/moooseventv/1234/13
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - NATION" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/nation.png" group-title="DIGITAL TV",ช่องดิจิตอล - NATION
-http://mooseven.ddns.net:8080/moooseventv/1234/11
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - TNN 16" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/tnn.png" group-title="DIGITAL TV",ช่องดิจิตอล - TNN 16
-http://mooseven.ddns.net:8080/moooseventv/1234/9
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - TPTV" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/tptv.png" group-title="DIGITAL TV",ช่องดิจิตอล - TPTV
-http://mooseven.ddns.net:8080/moooseventv/1234/8
-#EXTINF:-1 tvg-id="iptv36.tsports" tvg-name="ช่องดิจิตอล - T SPORTS" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/tsport.png" group-title="DIGITAL TV",ช่องดิจิตอล - T SPORTS
-http://mooseven.ddns.net:8080/moooseventv/1234/7#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - 3 HD" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/ch3.png" group-title="DIGITAL TV",ช่องดิจิตอล - 3 HD
-http://mooseven.ddns.net:8080/moooseventv/1234/20
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - 7 HD" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/ch7.png" group-title="DIGITAL TV",ช่องดิจิตอล - 7 HD
-http://mooseven.ddns.net:8080/moooseventv/1234/22
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - ONE" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/one.png" group-title="DIGITAL TV",ช่องดิจิตอล - ONE
-http://mooseven.ddns.net:8080/moooseventv/1234/18
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - THAIRATH" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/thairath.png" group-title="DIGITAL TV",ช่องดิจิตอล - THAIRATH
-http://mooseven.ddns.net:8080/moooseventv/1234/19
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - AMARIN TV" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/amarin.png" group-title="DIGITAL TV",ช่องดิจิตอล - AMARIN TV
-http://mooseven.ddns.net:8080/moooseventv/1234/21
-#EXTINF:-1 tvg-id="iptv36.pptv" tvg-name="ช่องดิจิตอล - PPTV" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/pptv.png" group-title="DIGITAL TV",ช่องดิจิตอล - PPTV
-http://mooseven.ddns.net:8080/moooseventv/1234/23
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - MCOT" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/mcot.png" group-title="DIGITAL TV",ช่องดิจิตอล - MCOT
-http://mooseven.ddns.net:8080/moooseventv/1234/17
-#EXTINF:-1 tvg-id="iptv36.tv5" tvg-name="ช่องดิจิตอล - 5 HD" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/ch5.png" group-title="DIGITAL TV",ช่องดิจิตอล - 5 HD
-http://mooseven.ddns.net:8080/moooseventv/1234/5
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - NBT HD" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/nbt2.png" group-title="DIGITAL TV",ช่องดิจิตอล - NBT HD
-http://mooseven.ddns.net:8080/moooseventv/1234/6
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - MONOSPORTMAX 29" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/monomaxsport29.png" group-title="DIGITAL TV",ช่องดิจิตอล - MONOSPORTMAX 29
-http://mooseven.ddns.net:8080/moooseventv/1234/16
-#EXTINF:-1 tvg-id="iptv36.workpoint" tvg-name="ช่องดิจิตอล - WORKPOINT" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/wptv.png" group-title="DIGITAL TV",ช่องดิจิตอล - WORKPOINT
-http://mooseven.ddns.net:8080/moooseventv/1234/12
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - GMM" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/gmm.png" group-title="DIGITAL TV",ช่องดิจิตอล - GMM
-http://mooseven.ddns.net:8080/moooseventv/1234/14
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - 8" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/ch8.png" group-title="DIGITAL TV",ช่องดิจิตอล - 8
-http://mooseven.ddns.net:8080/moooseventv/1234/15
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - TRUE4U" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/t4u.png" group-title="DIGITAL TV",ช่องดิจิตอล - TRUE4U
-http://mooseven.ddns.net:8080/moooseventv/1234/13
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - NATION" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/nation.png" group-title="DIGITAL TV",ช่องดิจิตอล - NATION
-http://mooseven.ddns.net:8080/moooseventv/1234/11
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - TNN 16" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/tnn.png" group-title="DIGITAL TV",ช่องดิจิตอล - TNN 16
-http://mooseven.ddns.net:8080/moooseventv/1234/9
-#EXTINF:-1 tvg-id="iptv36.nbt" tvg-name="ช่องดิจิตอล - TPTV" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/tptv.png" group-title="DIGITAL TV",ช่องดิจิตอล - TPTV
-http://mooseven.ddns.net:8080/moooseventv/1234/8
-#EXTINF:-1 tvg-id="iptv36.tsports" tvg-name="ช่องดิจิตอล - T SPORTS" tvg-logo="http://moo7hd.myddns.me:5100/LOGOTV/DIGITALTV/tsport.png" group-title="DIGITAL TV",ช่องดิจิตอล - T SPORTS
-http://mooseven.ddns.net:8080/moooseventv/1234/7
+#EXTINF:-1 tvg-id="DLTV1.th" tvg-logo="" group-title="การศึกษา",DLTV 1
+https://dltv.ac.th
+
+#EXTINF:-1 tvg-id="DLTV2.th" tvg-logo="" group-title="การศึกษา",DLTV 2
+https://dltv.ac.th
+
+#EXTINF:-1 tvg-id="DLTV3.th" tvg-logo="" group-title="การศึกษา",DLTV 3
+https://dltv.ac.th
         `;
         // =========================================================================
 
@@ -313,11 +335,10 @@ http://mooseven.ddns.net:8080/moooseventv/1234/7
 
         function isWebPageUrl(url) {
             const lower = url.toLowerCase();
-            if (lower.includes('.m3u8') || lower.includes('.mpd') || lower.includes('.mp4') || lower.includes('m3u') || lower.includes('playlist')) return false;
+            if (lower.includes('.m3u8') || lower.includes('.mpd') || lower.includes('.mp4')) return false;
             if (/\.ts($|\?)/i.test(lower)) return false;
             if (/:\d+\/(live|play|stream)\//i.test(lower)) return false;
-            if (lower.includes('kicksball.com') || lower.includes('/player/') || lower.includes('/embed/')) return true;
-            return false;
+            return true;
         }
 
         let hideControlsTimer = null;
@@ -426,7 +447,7 @@ http://mooseven.ddns.net:8080/moooseventv/1234/7
             const gridEl = document.getElementById('homeChannelGrid'), frag = document.createDocumentFragment(), end = Math.min(homeRenderedCount + BATCH_SIZE, homeFilteredList.length);
             for (let i = homeRenderedCount; i < end; i++) {
                 const ch = homeFilteredList[i], card = document.createElement('div');
-                card.className = `channel-card ${ch.offline ? 'ch-offline' : ''}`;
+                card.className = 'channel-card';
                 const imgHtml = ch.logo ? `<img src="${ch.logo}" loading="lazy" onerror="this.style.display='none'">` : '';
                 const webBadge = ch.isWeb ? `<span class="card-type-badge">WEB</span>` : '';
                 card.innerHTML = `<span class="card-num-badge">${ch.number}</span>${webBadge}<div class="card-thumb">${imgHtml}</div><div class="card-title">${ch.name}</div>`;
@@ -441,6 +462,10 @@ http://mooseven.ddns.net:8080/moooseventv/1234/7
                 if (document.getElementById('homeView').style.display !== 'none') appendHomeBatch();
                 if (document.getElementById('playerView').style.display !== 'none') appendPlayerBatch();
             }
+        });
+
+        document.getElementById('pvChannelList').addEventListener('scroll', function() {
+            if (this.scrollTop + this.clientHeight >= this.scrollHeight - 200) appendPlayerBatch();
         });
 
         function resetHome() { homeCategory = 'ALL'; document.getElementById('homeChannelSearch').value = ''; document.getElementById('homeCatSearch').value = ''; renderHome(); }
@@ -487,10 +512,10 @@ http://mooseven.ddns.net:8080/moooseventv/1234/7
             for (let i = pvRenderedCount; i < end; i++) {
                 const ch = pvFilteredList[i], li = document.createElement('li');
                 const isActive = activeChannel && activeChannel.number === ch.number;
-                li.className = `pv-ch-row ${isActive ? 'active' : ''} ${ch.offline ? 'ch-offline' : ''}`;
-                const logoHtml = ch.logo ? `<img src="${ch.logo}" loading="lazy" onerror="this.style.display='none'">` : `<span style="font-size:10px;color:#64748b;">TV</span>`;
+                li.className = `pv-ch-row ${isActive ? 'active' : ''}`;
+                const logoHtml = ch.logo ? `<img src="${ch.logo}" loading="lazy" onerror="this.style.display='none'">` : `<span style="font-size:13px;font-weight:700;color:#94a3b8;">TV</span>`;
                 li.innerHTML = `<span class="pv-ch-num">${ch.number}</span><div class="pv-ch-logo">${logoHtml}</div><span class="pv-ch-title">${ch.name}</span>`;
-                li.onclick = () => { playChannel(ch, false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+                li.onclick = () => { playChannel(ch, false); if (window.innerWidth <= 768) window.scrollTo({ top: 0, behavior: 'smooth' }); };
                 frag.appendChild(li);
             }
             listEl.appendChild(frag); pvRenderedCount = end;
@@ -501,11 +526,8 @@ http://mooseven.ddns.net:8080/moooseventv/1234/7
             if (mpegtsInstance) { try { mpegtsInstance.pause(); mpegtsInstance.unload(); mpegtsInstance.detachMediaElement(); mpegtsInstance.destroy(); } catch (e) {} mpegtsInstance = null; }
             videoEl.pause(); videoEl.removeAttribute('src'); videoEl.load(); webFrameEl.src = 'about:blank';
         }
-        function markChannelStatus(channel, isOffline) { if (!channel || channel.offline === isOffline) return; channel.offline = isOffline; resetHomeGrid(); resetPlayerChannelList(); }
 
-        let playTimeoutTimer = null;
-        videoEl.addEventListener('loadstart', () => { clearTimeout(playTimeoutTimer); if (!activeChannel) return; const targetCh = activeChannel; playTimeoutTimer = setTimeout(() => { if (activeChannel === targetCh && videoEl.readyState < 2) markChannelStatus(targetCh, true); }, 12000); });
-        videoEl.addEventListener('playing', () => { clearTimeout(playTimeoutTimer); toastEl.style.display = 'none'; stallSeconds = 0; updatePlayBtn(true); showPlayerControls(); if (activeChannel) markChannelStatus(activeChannel, false); });
+        videoEl.addEventListener('playing', () => { toastEl.style.display = 'none'; stallSeconds = 0; updatePlayBtn(true); showPlayerControls(); });
         videoEl.addEventListener('waiting', () => showToast('⏳ กำลังโหลดข้อมูลบัฟเฟอร์...'));
         videoEl.addEventListener('ended', () => { if (activeChannel) { showToast('🔄 กำลังเชื่อมต่อใหม่อัตโนมัติ...'); setTimeout(() => playChannel(activeChannel, true), 1500); } });
         videoEl.addEventListener('loadedmetadata', () => {
@@ -522,22 +544,15 @@ http://mooseven.ddns.net:8080/moooseventv/1234/7
             if (!isAutoReconnect) { document.getElementById('hdBadgeText').textContent = 'HD'; resetPlayerChannelList(); resetQualityMenu(); }
             destroyPlayers(); startStreamWatchdog();
 
-            let url = channel.url;
-            // ถ้าเว็บเปิดผ่าน https แต่ลิงก์ช่องเป็น http ให้แจ้งเตือนชัดเจน
-            const isHttpsPage = window.location.protocol === 'https:';
-            const isHttpStream = url.startsWith('http://');
-
+            const url = channel.url;
             const isWeb = channel.isWeb;
-            const isTs = /\.ts($|\?)/i.test(url) || /:\d+\/live\//i.test(url);
+            const isTs = /\.ts($|\?)/i.test(url) || /:\d+\/(live|play|stream)\//i.test(url);
 
             if (selectedEngine === 'IFRAME' || (selectedEngine === 'AUTO' && isWeb)) {
                 document.getElementById('autoEngineBadge').textContent = 'Web Frame'; document.getElementById('hdBadgeText').textContent = 'WEB';
                 playWithIframe(url);
             } else {
                 webFrameEl.style.display = 'none'; videoEl.style.display = 'block'; controlsBarEl.style.display = 'flex'; showPlayerControls();
-                if (isHttpsPage && isHttpStream) {
-                    showToast('⚠️ ลิงก์ช่องนี้เป็น http:// (ไม่ปลอดภัย) เบราว์เซอร์ HTTPS อาจบล็อกการเล่น');
-                }
                 if (selectedEngine === 'NATIVE') { document.getElementById('autoEngineBadge').textContent = 'Native'; playWithNative(url); }
                 else if (selectedEngine === 'MPEGTS' || (selectedEngine === 'AUTO' && isTs)) { document.getElementById('autoEngineBadge').textContent = 'MPEG-TS'; playWithMpegTs(url); }
                 else { document.getElementById('autoEngineBadge').textContent = 'HLS.js'; playWithHls(url); }
@@ -546,7 +561,7 @@ http://mooseven.ddns.net:8080/moooseventv/1234/7
         function playWithIframe(url) { videoEl.style.display = 'none'; controlsBarEl.style.display = 'none'; webFrameEl.style.display = 'block'; showToast('🖥️ กำลังโหลดเว็บเพลเยอร์...', 2000); webFrameEl.src = url; }
         function playWithNative(url) { showToast('🌐 กำลังเล่นผ่าน Native Player...', 3000); videoEl.src = url; videoEl.play().catch(() => {}); }
         function playWithMpegTs(url) {
-            if (typeof mpegts === 'undefined') { showToast('⚠️ กำลังโหลดตัวเล่น MPEG-TS...'); return; }
+            if (typeof mpegts === 'undefined') { setTimeout(() => playWithMpegTs(url), 500); return; }
             if (!mpegts.getFeatureList().mseLivePlayback) { playWithNative(url); return; }
             showToast('⚡ กำลังเชื่อมต่อสตรีม MPEG-TS (.ts)...');
             mpegtsInstance = mpegts.createPlayer({ type: 'mpegts', isLive: true, url: url }, { enableWorker: true, enableStashBuffer: true, stashInitialSize: 1024 * 1024, liveBufferLatencyChasing: false, autoCleanupSourceBuffer: true, autoCleanupMaxBackwardDuration: 30, autoCleanupMinBackwardDuration: 15 });
@@ -554,7 +569,7 @@ http://mooseven.ddns.net:8080/moooseventv/1234/7
             mpegtsInstance.on(mpegts.Events.ERROR, (errType, errDetail) => { showToast(`🔄 สัญญาณ .ts ขัดข้อง (${errDetail}) กำลังเชื่อมต่อใหม่...`); setTimeout(() => { if (activeChannel && activeChannel.url === url) playChannel(activeChannel, true); }, 2500); });
         }
         function playWithHls(url) {
-            if (typeof Hls === 'undefined') { playWithNative(url); return; }
+            if (typeof Hls === 'undefined') { setTimeout(() => playWithHls(url), 500); return; }
             if (Hls.isSupported()) {
                 showToast('🦭 กำลังเชื่อมต่อสตรีม HLS (.m3u8)...');
                 hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: false, liveSyncDurationCount: 4, liveMaxLatencyDurationCount: 10, maxBufferLength: 30, maxMaxBufferLength: 60 });
@@ -562,10 +577,8 @@ http://mooseven.ddns.net:8080/moooseventv/1234/7
                 hlsInstance.on(Hls.Events.MANIFEST_PARSED, (e, data) => { buildQualityLevels(data.levels); videoEl.play().catch(() => {}); });
                 hlsInstance.on(Hls.Events.ERROR, (e, data) => {
                     if (data.fatal) {
-                        if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
-                            showToast('⚠️ โหลด .m3u8 ไม่สำเร็จ (อาจติด CORS หรือลิงก์ http:// บนเว็บ https://)');
-                            hlsInstance.startLoad();
-                        } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hlsInstance.recoverMediaError();
+                        if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hlsInstance.startLoad();
+                        else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hlsInstance.recoverMediaError();
                         else setTimeout(() => { if (activeChannel && activeChannel.url === url) playChannel(activeChannel, true); }, 2000);
                     }
                 });
@@ -595,13 +608,14 @@ http://mooseven.ddns.net:8080/moooseventv/1234/7
                 if (id === engineId) { item.classList.add('active'); sp.innerHTML = `<span class="dot">•</span> ${txt}`; }
                 else { item.classList.remove('active'); sp.textContent = txt; }
             });
+            document.getElementById('vSettingsPopup').style.display = 'none';
             if (activeChannel) playChannel(activeChannel, false);
         }
 
         function togglePlayPause() { if (webFrameEl.style.display === 'block') return; videoEl.paused ? (videoEl.play(), updatePlayBtn(true)) : (videoEl.pause(), updatePlayBtn(false)); }
         function updatePlayBtn(p) { document.getElementById('btnPlayPause').textContent = p ? '⏸' : '▶'; }
         function toggleMute() { if (webFrameEl.style.display === 'block') return; videoEl.muted = !videoEl.muted; document.getElementById('btnMute').textContent = videoEl.muted ? '🔇' : '🔊'; }
-        function toggleSettingsPopup() { const pop = document.getElementById('vSettingsPopup'); pop.style.display = pop.style.display !== 'flex' ? 'flex' : 'none'; showPlayerControls(); }
+        function toggleSettingsPopup() { const pop = document.getElementById('vSettingsPopup'); pop.style.display = pop.style.display !== 'flex' ? 'flex' : 'none'; }
 
         async function enterNativeFullscreen() {
             const c = document.getElementById('videoContainer');
